@@ -29,3 +29,10 @@ object CompleteReturn extends Tag("CompleteReturn")
 object ViewPayments extends Tag("ViewPayments")
 
 object ZapAccessibility extends Tag("ZapAccessibility")
+
+object BtaIntegration extends Tag("BtaIntegration")
+
+/** BTA integration scenarios that currently fail because of a known defect (VPD tile errors when a trader has 1 due
+  * return and 1 or more overdue returns). Exclude with `-l BtaKnownIssue`.
+  */
+object BtaKnownIssue extends Tag("BtaKnownIssue")

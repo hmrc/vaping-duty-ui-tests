@@ -17,7 +17,7 @@
 package uk.gov.hmrc.ui.specs
 
 import uk.gov.hmrc.ui.models.{AuthUser, Enrolment}
-import uk.gov.hmrc.ui.pages.VapingDutyPage
+import uk.gov.hmrc.ui.pages.vapingduty.VapingDutyPage
 import uk.gov.hmrc.ui.specs.tags.{ContactPreference, VapingDutyTest, ZapAccessibility}
 
 class ContactPreferenceSpecs extends BaseSpec {

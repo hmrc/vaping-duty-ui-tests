@@ -63,6 +63,7 @@ while [[ $# -gt 0 ]]; do
       echo "  $0 -t CP  | ContactPreference       # run only contact preference tests"
       echo "  $0 -t EC  | EnrolmentClaim          # run only enrolment claim tests"
       echo "  $0 -t VP  | ViewPayments          # run only view payments tests"
+      echo "  $0 -t BI  | BtaIntegration        # run only BTA to VPD integration tests (local or staging, never on the pipeline)"
       echo "  $0 -t ALL | VapingDutyTest          # run all vaping duty tests"
       exit 0
       ;;
@@ -83,8 +84,20 @@ case $TAGS in
   CP)  TAGS="ContactPreference" ;;
   EC)  TAGS="EnrolmentClaim" ;;
   VP)  TAGS="ViewPayments" ;;
+  BI)  TAGS="BtaIntegration" ;;
   ALL) TAGS="VapingDutyTest" ;;
 esac
+
+# ---- BTA integration tests: opt-in, local or staging only ----
+# Excluded from every other run (including the Jenkins pipeline) by build.sbt unless bta.integration=true.
+BTA_INTEGRATION="false"
+if [[ "${TAGS}" == "BtaIntegration" ]]; then
+  if [[ "${ENVIRONMENT}" != "local" && "${ENVIRONMENT}" != "staging" ]]; then
+    echo "Error: BTA integration tests (-t BI) can only run against local or staging."
+    exit 1
+  fi
+  BTA_INTEGRATION="true"
+fi
 
 # ---- Restore positionals ----
 if ((${#POSITIONAL_ARGS[@]})); then
@@ -103,10 +116,11 @@ echo "HEADLESS    = ${HEADLESS}"
 echo "ZAP         = ${SECURITY_ASSESSMENT}"
 echo "SCREENSHOTS = ${SCREENSHOTS}"
 echo "TAGS        = ${TAGS:-none}"
+echo "BTA TESTS   = ${BTA_INTEGRATION}"
 echo "----------------------------------------"
 
 if [[ -n "${TAGS}" ]]; then
-  TEST_CMD="testOnly * -- -n ${TAGS}"
+  TEST_CMD="testOnly * -- -n ${TAGS}${EXCLUDE_TAGS:+ -l ${EXCLUDE_TAGS}}"
 else
   TEST_CMD="test"
 fi
@@ -118,4 +132,5 @@ sbt clean \
   -Dzap.proxy=true \
   -Dsecurity.assessment=${SECURITY_ASSESSMENT} \
   -Dscreenshots.enabled="${SCREENSHOTS}" \
+  -Dbta.integration="${BTA_INTEGRATION}" \
   "${TEST_CMD}" testReport

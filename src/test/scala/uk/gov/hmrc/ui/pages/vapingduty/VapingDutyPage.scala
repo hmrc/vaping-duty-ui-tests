@@ -14,14 +14,15 @@
  * limitations under the License.
  */
 
-package uk.gov.hmrc.ui.pages
+package uk.gov.hmrc.ui.pages.vapingduty
 
+import uk.gov.hmrc.ui.pages.base.BasePage
 import org.openqa.selenium.{By, JavascriptExecutor}
 import org.openqa.selenium.support.ui.ExpectedConditions
 import uk.gov.hmrc.selenium.webdriver.Driver
 import uk.gov.hmrc.ui.helper.{AuthLoginStubSessionClient, TestOnlyPasscodeClient}
 import uk.gov.hmrc.ui.models.AuthUser
-import uk.gov.hmrc.ui.pages.VapingDutyLocators.*
+import uk.gov.hmrc.ui.pages.vapingduty.VapingDutyLocators.*
 import uk.gov.hmrc.ui.utils.PageCapture
 
 import java.time.LocalDateTime
@@ -74,6 +75,10 @@ object VapingDutyPage extends BasePage {
     s"$enrolmentFrontendBase/HMRC-VPD-ORG/request-access-tax-scheme?useServiceNavigation&continue=$btaBase?useServiceNavigation"
 
   val businessAccountRoute: String = "business-account"
+
+  // ---------- Test-only (stub) URLs ----------
+  def obligationsScenarioUrl(vpdId: String, scenario: String): String =
+    s"$vapingDutyBase/test-only/obligations/$vpdId/scenario/$scenario"
 
   // ---------- Contact preference URLs ----------
   val howShouldWeContactedYouUrl: String = s"$contactPrefBase/how-should-we-contact-you"
@@ -468,5 +473,34 @@ object VapingDutyPage extends BasePage {
   // ---------- View Payments - Actions ----------
   def clickPayNowLink(): Unit = click(payNowLink)
   def clickBackButton(): Unit = click(backButton)
+
+  // ---------- Test-only obligations stub - Actions ----------
+  /** Sets the obligations stub scenario through the vaping-duty-frontend test-only route. Needs a signed-in session, so
+    * call it after signing in. Available on local and staging.
+    */
+  def setObligationsScenario(vpdId: String, scenario: String): Unit = {
+    goToUrl(obligationsScenarioUrl(vpdId, scenario))
+    val body = Driver.instance.getPageSource
+    if (!body.contains(s"Successfully set scenario '$scenario'")) {
+      throw new IllegalStateException(s"Failed to set obligations scenario [$scenario] for [$vpdId]: $body")
+    }
+  }
+
+  // ---------- View Your Returns - Queries ----------
+  def waitForViewYourReturnsPage(): Unit = waitForElementToBeVisible(viewYourReturnsHeading)
+
+  def mainContentText: String      = elementText(mainContent)
+  def dueReturnsCount: Int         = Driver.instance.findElements(dueReturnTags).size
+  def overdueReturnsCount: Int     = Driver.instance.findElements(overdueReturnTags).size
+  def outstandingReturnsCount: Int = Driver.instance.findElements(firstOutstandingReturnLink).size
+
+  def isServiceProblemPageShown: Boolean =
+    mainContentText.contains("Sorry, there is a problem with the service")
+
+  /** True when the VPD returns page shows exactly this many Due and Overdue returns. */
+  def viewYourReturnsShows(due: Int, overdue: Int): Boolean = {
+    waitForViewYourReturnsPage()
+    dueReturnsCount == due && overdueReturnsCount == overdue
+  }
 
 }

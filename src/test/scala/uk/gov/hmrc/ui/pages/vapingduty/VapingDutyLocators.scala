@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package uk.gov.hmrc.ui.pages
+package uk.gov.hmrc.ui.pages.vapingduty
 
 import org.openqa.selenium.By
 import uk.gov.hmrc.configuration.TestEnvironment
@@ -144,6 +144,12 @@ object VapingDutyLocators {
 
   val payNowByDirectDebitLink: By =
     By.id("direct-debit-link")
+
+  // ---------- View Your Returns ----------
+  val viewYourReturnsHeading: By = By.cssSelector("#main-content h1")
+  val mainContent: By            = By.id("main-content")
+  val dueReturnTags: By          = By.cssSelector("ul.govuk-task-list .govuk-task-list__status .govuk-tag--blue")
+  val overdueReturnTags: By      = By.cssSelector("ul.govuk-task-list .govuk-task-list__status .govuk-tag--red")
 
   // ---------- View Payments ----------
   val payNowLink: By = By.cssSelector("a[href*='/start-payment/']")
