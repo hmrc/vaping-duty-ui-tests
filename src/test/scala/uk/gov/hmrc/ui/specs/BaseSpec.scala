@@ -16,11 +16,12 @@
 
 package uk.gov.hmrc.ui.specs
 
+import org.scalactic.source
 import org.scalatest.featurespec.AnyFeatureSpec
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.{BeforeAndAfterEach, GivenWhenThen, Outcome}
 import uk.gov.hmrc.selenium.webdriver.{Browser, ScreenshotOnFailure}
-import uk.gov.hmrc.ui.utils.PageCapture
+import uk.gov.hmrc.ui.utils.{PageCapture, StepLogger}
 
 trait BaseSpec
     extends AnyFeatureSpec
@@ -30,9 +31,36 @@ trait BaseSpec
     with Browser
     with ScreenshotOnFailure {
 
+  private val stepLogger = new StepLogger(getClass.getSimpleName)
+
+  // Every Given/When/Then/And is recorded with its spec file line, so a failure
+  // can say exactly which step broke. The steps still go to the ScalaTest report.
+  override def Given(message: String)(implicit pos: source.Position): Unit = {
+    stepLogger.step("Given", message, pos)
+    super.Given(message)
+  }
+
+  override def When(message: String)(implicit pos: source.Position): Unit = {
+    stepLogger.step("When", message, pos)
+    super.When(message)
+  }
+
+  override def Then(message: String)(implicit pos: source.Position): Unit = {
+    stepLogger.step("Then", message, pos)
+    super.Then(message)
+  }
+
+  override def And(message: String)(implicit pos: source.Position): Unit = {
+    stepLogger.step("And", message, pos)
+    super.And(message)
+  }
+
+  // beforeEach/afterEach wrap withFixture, so the browser is still open here
+  // and the failure report can read the current page.
   override def withFixture(test: NoArgTest): Outcome = {
     PageCapture.startTest(test.name)
-    super.withFixture(test)
+    stepLogger.startScenario(test.name)
+    stepLogger.finishScenario(super.withFixture(test))
   }
 
   override def beforeEach(): Unit =

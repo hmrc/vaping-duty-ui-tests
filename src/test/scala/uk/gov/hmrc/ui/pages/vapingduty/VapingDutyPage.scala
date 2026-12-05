@@ -197,9 +197,18 @@ object VapingDutyPage extends BasePage {
   }
 
   def urlConfirmation(expectedUrl: String): Boolean = {
-    val confirmed = fluentWait.until { driver =>
-      driver.getCurrentUrl.contains(expectedUrl)
-    }
+    val confirmed =
+      try
+        fluentWait.until { driver =>
+          driver.getCurrentUrl.contains(expectedUrl)
+        }
+      catch {
+        case e: org.openqa.selenium.TimeoutException =>
+          throw new AssertionError(
+            s"Page did not load within 15s.\n  Expected URL containing: $expectedUrl\n  Actual URL: ${Driver.instance.getCurrentUrl}",
+            e
+          )
+      }
     PageCapture.fromCurrentUrl()
     confirmed
   }
