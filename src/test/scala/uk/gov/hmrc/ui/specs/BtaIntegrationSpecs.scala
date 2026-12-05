@@ -19,7 +19,7 @@ package uk.gov.hmrc.ui.specs
 import uk.gov.hmrc.ui.models.{AuthUser, Enrolment, ObligationsScenario}
 import uk.gov.hmrc.ui.pages.bta.BtaPage
 import uk.gov.hmrc.ui.pages.vapingduty.VapingDutyPage
-import uk.gov.hmrc.ui.specs.tags.{BtaIntegration, BtaKnownIssue}
+import uk.gov.hmrc.ui.specs.tags.BtaIntegration
 
 /** BTA -> VPD integration. The user signs in and lands on their business tax account. For each obligations stub
   * scenario we check the Vaping Products Duty card, then follow it into VPD. Runs on local or staging (opt-in with
@@ -30,9 +30,7 @@ class BtaIntegrationSpecs extends BaseSpec {
   Feature("BTA to VPD integration: Vaping Products Duty card for each obligations scenario") {
 
     ObligationsScenario.all().foreach { scenario =>
-      val tags = if (scenario.isKnownBtaIssue) Seq(BtaIntegration, BtaKnownIssue) else Seq(BtaIntegration)
-
-      Scenario(s"BTA VPD card and journey into VPD for obligations scenario '${scenario.name}'", tags*) {
+      Scenario(s"BTA VPD card and journey into VPD for obligations scenario '${scenario.name}'", BtaIntegration) {
         val enrolment = Enrolment.RandomVpdId
         val vpdId     = enrolment.identifierValue
 

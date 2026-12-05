@@ -58,14 +58,6 @@ Locally, start the stack with BTA (port 9020) and the test-only routers for vapi
 ./run_tests.sh -t BI -e staging
 ```
 
-Known issue: scenarios with 1 due return and 1 or more overdue returns are tagged `BtaKnownIssue` and currently fail
-on both environments (BTA shows "We are temporarily unable to display your Vaping Products Duty details"). To leave
-them out:
-
-```bash
-EXCLUDE_TAGS=BtaKnownIssue ./run_tests.sh -t BI
-```
-
 ### Accessibility Tests
 
 This project uses the HMRC ui-test-runner, which automatically executes accessibility checks.

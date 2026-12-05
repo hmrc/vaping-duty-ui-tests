@@ -40,7 +40,7 @@ object BtaPage extends BasePage {
   val vpdCardUnavailableText: String =
     "We are temporarily unable to display your Vaping Products Duty details. Try again later."
 
-  private val completeReturnLinkText = "Complete your return"
+  private val completeReturnLinkText  = "Complete your return"
   private val viewPastReturnsLinkText = "View past returns"
   private val manageReturnsLinkText   = "Manage your returns"
 
@@ -92,6 +92,9 @@ object BtaPage extends BasePage {
     else VapingDutyPage.viewYourReturnsShows(scenario.due, scenario.overdue)
 
   // ---------- Expected values ----------
+  /** Expected "Your returns" text. With 1 due return and late returns, BTA shows no due date (DL-21465), because the
+    * summary API only sends `currentReturn` when exactly one return is outstanding.
+    */
   def expectedReturnsText(scenario: ObligationsScenario): String = {
     def newReturn = scenario.dueDate
       .map(d =>
@@ -102,12 +105,14 @@ object BtaPage extends BasePage {
     (scenario.error, scenario.due, scenario.overdue) match {
       case (true, _, _) => "We cannot display your Vaping Duty Products return details."
       case (_, 1, 0)    => newReturn
-      case (_, 1, n)    => s"$newReturn You also have ${lateReturns(n)}"
+      case (_, 1, n)    => s"$newReturnReady You also have ${lateReturns(n)}"
       case (_, 0, 0)    => "You have no returns to complete."
       case (_, 0, n)    => s"You have ${lateReturns(n)}"
       case _            => throw new IllegalStateException(s"Unexpected returns state for scenario $scenario")
     }
   }
+
+  private val newReturnReady = "A new return is ready to complete."
 
   def expectedReturnsLinks(scenario: ObligationsScenario): Seq[String] = {
     val pastReturns = if (scenario.hasCompleted) Seq(viewPastReturnsLinkText) else Nil

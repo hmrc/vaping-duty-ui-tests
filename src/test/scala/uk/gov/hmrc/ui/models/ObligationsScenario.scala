@@ -30,9 +30,6 @@ final case class ObligationsScenario(
   error: Boolean = false
 ) {
   def outstanding: Int = due + overdue
-
-  /** BTA 7.1299.0+ cannot build the VPD card for 1 due + 1 or more overdue (the summary API omits currentReturn). */
-  def isKnownBtaIssue: Boolean = due == 1 && overdue > 0
 }
 
 object ObligationsScenario {
