@@ -48,7 +48,14 @@ own integration checks only:
 * They only run with `-t BI`, against `local` or `staging`. Scenarios are set through the vaping-duty-frontend
   test-only route `/vaping-duty/test-only/obligations/:vpdId/scenario/:scenario`, which is available on both.
 
-Locally, start the stack with BTA (port 9020) and the test-only routers for vaping-duty-frontend and vaping-duty-stubs.
+To run them locally, start the full `VAPING_DUTY_ALL` profile. The smaller `VAPING_DUTY_TEST` profile doesn't include
+`BT_ACCOUNT` (BTA, port 9020) or `BTA_STUBS`, and the BTA integration tests need both:
+
+```bash
+sm2 --start VAPING_DUTY_ALL
+```
+
+vaping-duty-frontend and vaping-duty-stubs must also be running with their test-only routers.
 
 ```bash
 ./run_tests.sh -t BI

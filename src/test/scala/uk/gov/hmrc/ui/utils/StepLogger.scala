@@ -91,8 +91,9 @@ final class StepLogger(specName: String) {
     reason: String,
     page: Seq[String]
   ): Throwable = {
-    val details = (Seq(s"Failed at step: ${failedStep.fold("(before first step)")(s => s"${s.describe} (${s.location})")}") ++ page)
-      .mkString("\n")
+    val details =
+      (Seq(s"Failed at step: ${failedStep.fold("(before first step)")(s => s"${s.describe} (${s.location})")}") ++ page)
+        .mkString("\n")
 
     cause match {
       case tfe: TestFailedException =>
