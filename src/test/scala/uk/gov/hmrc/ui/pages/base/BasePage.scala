@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package uk.gov.hmrc.ui.pages
+package uk.gov.hmrc.ui.pages.base
 
 import org.openqa.selenium.{By, StaleElementReferenceException, WebDriver}
 import org.openqa.selenium.support.ui.{ExpectedConditions, FluentWait, Wait}
@@ -34,4 +34,9 @@ trait BasePage extends PageObject {
     fluentWait.until(
       ExpectedConditions.visibilityOfElementLocated(element)
     )
+
+  protected def elementText(locator: By): String =
+    normaliseText(Driver.instance.findElement(locator).getText)
+
+  protected def normaliseText(s: String): String = s.replaceAll("\\s+", " ").trim
 }

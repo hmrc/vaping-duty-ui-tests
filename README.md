@@ -37,6 +37,34 @@ To run the full set of UI tests:
 ```
 ./run_tests.sh -b chrome -e qa -v
 ```
+### BTA integration tests (local and staging only)
+
+`BtaIntegrationSpecs` checks the Vaping Products Duty card on Business Tax Account (BTA) for every obligations stub
+scenario, then follows the card into VPD. BTA is not our service and has its own pipeline, so these tests are for our
+own integration checks only:
+
+* They are **excluded from every run by default**, including `./run_tests.sh`, `./run_tests.sh -s`, `-t ALL` and the
+  Jenkins pipeline (`build.sbt` adds `-l BtaIntegration` unless `-Dbta.integration=true` is set).
+* They only run with `-t BI`, against `local` or `staging`. Scenarios are set through the vaping-duty-frontend
+  test-only route `/vaping-duty/test-only/obligations/:vpdId/scenario/:scenario`, which is available on both.
+
+To run them locally, start the full `VAPING_DUTY_ALL` profile. The smaller `VAPING_DUTY_TEST` profile doesn't include
+`BT_ACCOUNT` (BTA, port 9020) or `BTA_STUBS`, and the BTA integration tests need both:
+
+```bash
+sm2 --start VAPING_DUTY_ALL
+```
+
+vaping-duty-frontend and vaping-duty-stubs must also be running with their test-only routers.
+
+```bash
+./run_tests.sh -t BI
+```
+
+```bash
+./run_tests.sh -t BI -e staging
+```
+
 ### Accessibility Tests
 
 This project uses the HMRC ui-test-runner, which automatically executes accessibility checks.

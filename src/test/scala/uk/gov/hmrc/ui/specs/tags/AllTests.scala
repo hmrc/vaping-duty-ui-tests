@@ -29,3 +29,5 @@ object CompleteReturn extends Tag("CompleteReturn")
 object ViewPayments extends Tag("ViewPayments")
 
 object ZapAccessibility extends Tag("ZapAccessibility")
+
+object BtaIntegration extends Tag("BtaIntegration")
