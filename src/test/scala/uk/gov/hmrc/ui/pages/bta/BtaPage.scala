@@ -103,7 +103,7 @@ object BtaPage extends BasePage {
       .getOrElse(throw new IllegalStateException(s"Scenario ${scenario.name} has a due return but no due date"))
 
     (scenario.error, scenario.due, scenario.overdue) match {
-      case (true, _, _) => "We cannot display your Vaping Duty Products return details."
+      case (true, _, _) => "We cannot display your Vaping Products Duty return details."
       case (_, 1, 0)    => newReturn
       case (_, 1, n)    => s"$newReturnReady You also have ${lateReturns(n)}"
       case (_, 0, 0)    => "You have no returns to complete."
