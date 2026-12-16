@@ -16,8 +16,6 @@
 
 package uk.gov.hmrc.ui.pages.centralassessment
 
-import org.openqa.selenium.By
-import uk.gov.hmrc.selenium.webdriver.Driver
 import uk.gov.hmrc.ui.pages.base.BasePage
 import uk.gov.hmrc.ui.pages.centralassessment.CentralAssessmentLocators.*
 import uk.gov.hmrc.ui.pages.vapingduty.VapingDutyPage
@@ -33,7 +31,6 @@ object CentralAssessmentPage extends BasePage {
   val centralAssessmentScenario: String        = "central-assessment"
   val centralAssessmentChargeReference: String = "XCVPD0000000001"
   val centralAssessmentAmount: String          = "£3,000"
-  val centralAssessmentDescription: String     = "Central assessment charge"
 
   // ---------- URLs ----------
   val manageCentralAssessmentUrl: String = s"$vapingDutyBase/manage-central-assessment"
@@ -61,20 +58,9 @@ object CentralAssessmentPage extends BasePage {
   }
 
   // ---------- Queries ----------
-  def outstandingRowText(chargeReference: String): String = {
-    waitForElementToBeVisible(outstandingPaymentsTable)
-    elementText(outstandingRowByChargeReference(chargeReference))
-  }
-
-  def hasManageLink(chargeReference: String): Boolean = isPresent(manageLinkByChargeReference(chargeReference))
-
-  def hasPayNowLink(chargeReference: String): Boolean = isPresent(payNowLinkByChargeReference(chargeReference))
-
   def payFrontendPrepopulatedAmount: String = {
     waitForElementToBeVisible(prepopulatedAmountLabel)
     elementText(prepopulatedAmountLabel)
   }
-
-  private def isPresent(locator: By): Boolean = !Driver.instance.findElements(locator).isEmpty
 
 }

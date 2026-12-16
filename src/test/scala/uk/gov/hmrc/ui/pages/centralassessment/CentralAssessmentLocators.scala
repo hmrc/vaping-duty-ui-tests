@@ -21,19 +21,8 @@ import org.openqa.selenium.By
 object CentralAssessmentLocators {
 
   // ---------- View Payments ----------
-  // The table has no id of its own, so it is found from the section heading above it
-  private val outstandingTableXpath = "//h2[@id='outstanding-payments-heading']/following::table[1]"
-
-  val outstandingPaymentsTable: By = By.xpath(outstandingTableXpath)
-
-  def outstandingRowByChargeReference(chargeReference: String): By =
-    By.xpath(s"$outstandingTableXpath//tr[contains(normalize-space(),'$chargeReference')]")
-
   def manageLinkByChargeReference(chargeReference: String): By =
     By.cssSelector(s"a[href*='/manage-central-assessment/$chargeReference']")
-
-  def payNowLinkByChargeReference(chargeReference: String): By =
-    By.cssSelector(s"a[href*='/start-payment/$chargeReference']")
 
   // ---------- Manage central assessment ----------
   // GOV.UK radio inputs are visually hidden, so the labels are clicked

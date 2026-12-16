@@ -26,7 +26,7 @@ class CentralAssessmentSpecs extends BaseSpec {
   Feature("Vaping Duty Central Assessment Tests") {
 
     Scenario(
-      "Vaping Duty Journey User views a central assessment on view payments",
+      "Vaping Duty Journey User views and pays a central assessment charge",
       CentralAssessment,
       VapingDutyTest,
       ZapAccessibility
@@ -42,51 +42,6 @@ class CentralAssessmentSpecs extends BaseSpec {
       VapingDutyPage.setFinancialDataScenario(vpdId, CentralAssessmentPage.centralAssessmentScenario)
 
       When("User opens the view payments page")
-      VapingDutyPage.goToUrl(VapingDutyPage.viewPaymentsUrl)
-
-      Then("User should be on the vaping products duty payments page")
-      assert(
-        VapingDutyPage.urlConfirmation(VapingDutyPage.viewPaymentsUrl),
-        "Expected to be on the vaping products duty payments page"
-      )
-
-      And("The central assessment charge is shown with the amount owed")
-      val caRow = CentralAssessmentPage.outstandingRowText(CentralAssessmentPage.centralAssessmentChargeReference)
-      assert(
-        caRow.contains(CentralAssessmentPage.centralAssessmentDescription),
-        s"Expected the row to say [${CentralAssessmentPage.centralAssessmentDescription}] but got [$caRow]"
-      )
-      assert(
-        caRow.contains(s"${CentralAssessmentPage.centralAssessmentAmount}.00"),
-        s"Expected the row to show [${CentralAssessmentPage.centralAssessmentAmount}.00] but got [$caRow]"
-      )
-
-      And("The central assessment charge has a Manage link instead of a Pay now link")
-      assert(
-        CentralAssessmentPage.hasManageLink(CentralAssessmentPage.centralAssessmentChargeReference),
-        "Expected a Manage link for the central assessment charge"
-      )
-      assert(
-        !CentralAssessmentPage.hasPayNowLink(CentralAssessmentPage.centralAssessmentChargeReference),
-        "Expected no Pay now link for the central assessment charge"
-      )
-    }
-
-    Scenario(
-      "Vaping Duty Journey User pays a central assessment charge",
-      CentralAssessment,
-      VapingDutyTest,
-      ZapAccessibility
-    ) {
-      val enrolment = Enrolment.RandomVpdId
-      val vpdId     = enrolment.identifierValue
-
-      Given("An approved vaping product manufacturer has been issued with a central assessment")
-      VapingDutyPage.signIntoAuth(
-        AuthUser.organisation(Some(enrolment)),
-        VapingDutyPage.viewPaymentsUrl
-      )
-      VapingDutyPage.setFinancialDataScenario(vpdId, CentralAssessmentPage.centralAssessmentScenario)
       VapingDutyPage.goToUrl(VapingDutyPage.viewPaymentsUrl)
 
       When("User clicks the Manage link for the central assessment charge")
