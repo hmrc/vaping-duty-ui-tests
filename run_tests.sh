@@ -63,6 +63,7 @@ while [[ $# -gt 0 ]]; do
       echo "  $0 -t CP  | ContactPreference       # run only contact preference tests"
       echo "  $0 -t EC  | EnrolmentClaim          # run only enrolment claim tests"
       echo "  $0 -t VP  | ViewPayments          # run only view payments tests"
+      echo "  $0 -t CA  | CentralAssessment     # run only central assessment tests (local or staging)"
       echo "  $0 -t BI  | BtaIntegration        # run only BTA to VPD integration tests (local or staging, never on the pipeline)"
       echo "  $0 -t ALL | VapingDutyTest          # run all vaping duty tests"
       exit 0
@@ -84,6 +85,7 @@ case $TAGS in
   CP)  TAGS="ContactPreference" ;;
   EC)  TAGS="EnrolmentClaim" ;;
   VP)  TAGS="ViewPayments" ;;
+  CA)  TAGS="CentralAssessment" ;;
   BI)  TAGS="BtaIntegration" ;;
   ALL) TAGS="VapingDutyTest" ;;
 esac

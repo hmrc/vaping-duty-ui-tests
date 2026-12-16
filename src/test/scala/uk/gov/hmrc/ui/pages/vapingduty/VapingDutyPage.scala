@@ -80,6 +80,9 @@ object VapingDutyPage extends BasePage {
   def obligationsScenarioUrl(vpdId: String, scenario: String): String =
     s"$vapingDutyBase/test-only/obligations/$vpdId/scenario/$scenario"
 
+  def financialDataScenarioUrl(vpdId: String, scenario: String): String =
+    s"$vapingDutyBase/test-only/financial-data/$vpdId/scenario/$scenario"
+
   // ---------- Contact preference URLs ----------
   val howShouldWeContactedYouUrl: String = s"$contactPrefBase/how-should-we-contact-you"
   val checkYourPostalAddressUrl: String  = s"$contactPrefBase/check-your-postal-address"
@@ -492,6 +495,17 @@ object VapingDutyPage extends BasePage {
     val body = Driver.instance.getPageSource
     if (!body.contains(s"Successfully set scenario '$scenario'")) {
       throw new IllegalStateException(s"Failed to set obligations scenario [$scenario] for [$vpdId]: $body")
+    }
+  }
+
+  /** Sets the financial data stub scenario through the vaping-duty-frontend test-only route. Needs a signed-in session,
+    * so call it after signing in. Available on local and staging.
+    */
+  def setFinancialDataScenario(vpdId: String, scenario: String): Unit = {
+    goToUrl(financialDataScenarioUrl(vpdId, scenario))
+    val body = Driver.instance.getPageSource
+    if (!body.contains(s"Successfully set scenario '$scenario'")) {
+      throw new IllegalStateException(s"Failed to set financial data scenario [$scenario] for [$vpdId]: $body")
     }
   }
 
