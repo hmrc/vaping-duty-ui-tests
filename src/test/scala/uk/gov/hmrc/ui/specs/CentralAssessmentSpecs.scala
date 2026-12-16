@@ -25,7 +25,9 @@ class CentralAssessmentSpecs extends BaseSpec {
 
   Feature("Vaping Duty Central Assessment Tests") {
 
-    Scenario(
+    // Ignored until the central assessment stub scenarios (vaping-duty-stubs VPD-2027) are released
+    // to the pipeline. Change `ignore` back to `Scenario` on both tests to run them again.
+    ignore(
       "Vaping Duty Journey User views and pays a central assessment charge",
       CentralAssessment,
       VapingDutyTest,
@@ -87,7 +89,7 @@ class CentralAssessmentSpecs extends BaseSpec {
       )
     }
 
-    Scenario(
+    ignore(
       "Vaping Duty Journey User submits their missed return from a central assessment",
       CentralAssessment,
       VapingDutyTest,
